@@ -1,0 +1,295 @@
+$text-color: #333;
+$primary-color: #667eea;
+$second-color: #ff6b6b;
+$second-color-hover: #ff5252;
+$purchase-color: #667eea;
+$purchase-color-hover: #5a6fd8;
+$special-color: #ffd700;
+$item-color: #666;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: $text-color;
+}
+
+.top-header {
+    background: linear-gradient(135deg, $primary-color 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    &__wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__brand-logo {
+        font-size: 28px;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+    }
+}
+
+.main-menu {
+    &__list {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    &__link {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: opacity 0.3s;
+
+        &--current-page {
+            border-bottom: 2px solid white;
+            padding-bottom: 2px;
+        }
+    }
+}
+
+.main-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/><text x="600" y="300" text-anchor="middle" fill="%23666" font-size="24">Hero Background</text></svg>');
+    background-size: cover;
+    background-position: center;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+
+    &__text {
+        max-width: 600px;
+        padding: 0 20px;
+    }
+
+    &__title {
+        font-size: 48px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    &__subtitle {
+        font-size: 20px;
+        margin-bottom: 30px;
+        opacity: 0.9;
+    }
+
+    &__action-btn {
+        background: $second-color;
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+
+        &:hover {
+            background: $second-color-hover;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+    }
+}
+
+.catalog-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+
+    &__page-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    &__section-heading {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 50px;
+        color: $text-color;
+    }
+
+    &__items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+}
+
+.catalog-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    &--special-item {
+        border: 3px solid $special-color;
+        position: relative;
+    }
+
+    &__promo-label {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: $special-color;
+        color: $text-color;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    &__item-photo {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: $item-color;
+    }
+
+    &__card-details {
+        padding: 20px;
+    }
+
+    &__item-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: $text-color;
+    }
+
+    &__item-text {
+        color: $item-color;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+
+    &__cost {
+        font-size: 24px;
+        font-weight: bold;
+        color: $purchase-color;
+        margin-bottom: 15px;
+
+        &--sale {
+            color: $second-color;
+        }
+    }
+
+
+
+    &__crossed-price {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 18px;
+        margin-left: 10px;
+    }
+
+    &__purchase-btn {
+        width: 100%;
+        background: $purchase-color;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+
+        &:hover {
+            background: $purchase-color-hover;
+        }
+    }
+}
+
+.page-footer {
+    background: $text-color;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+
+    &__footer-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    &__bottom-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 20px;
+    }
+
+    &__footer-nav-link {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+    &__legal-text {
+        font-size: 14px;
+        opacity: 0.7;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-header__wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .main-menu__list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-banner__title {
+        font-size: 32px;
+    }
+
+    .main-banner__subtitle {
+        font-size: 18px;
+    }
+
+    .catalog-section__items-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .page-footer__bottom-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
